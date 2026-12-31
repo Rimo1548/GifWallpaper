@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GifWallpaper 公式サイト|GIFや動画をデスクトップの壁紙に</title>
-<meta name="description" content="GIFやMP4をWindowsの壁紙にできるアプリ、GifWallpaperのダウンロードページ。">
+<title>VideoWallpaper 公式サイト|動画をデスクトップの壁紙に</title>
+<meta name="description" content="MP4などの動画をWindowsの壁紙にできるアプリ、VideoWallpaperのダウンロードページ。">
 <link rel="icon" href="icon.png">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
@@ -46,12 +46,12 @@ footer{color:var(--sub);font-size:13px;padding:40px 0}
 </head>
 <body>
 <div class="wrap">
-<header><img src="icon.png" alt="">GifWallpaper<nav><a href="#features">できること</a><a href="#install">使い方</a><a href="#faq">よくある質問</a></nav></header>
+<header><img src="icon.png" alt="">VideoWallpaper<nav><a href="#features">できること</a><a href="#install">使い方</a><a href="#faq">よくある質問</a></nav></header>
 <main>
 <h1>好きな映像が、<br>そのまま壁紙になる。</h1>
-<p class="lead">GifWallpaperは、GIFや動画をWindowsのデスクトップで再生するアプリです。アイコンの後ろで静かに動き続けます。</p>
-<a class="dl" href="download/GifWallpaper.exe" download>Windows版をダウンロード</a>
-<span class="meta">バージョン3.0、exe形式(約1.4MB)、64bitのWindows 10 / 11向け</span>
+<p class="lead">VideoWallpaperは、動画をWindowsのデスクトップで再生するアプリです。アイコンの後ろで静かに動き続けます。</p>
+<a class="dl" href="VideoWallpaper.exe" download="VideoWallpaper.exe">Windows版をダウンロード</a>
+<span class="meta">バージョン3.1、exe形式(約1.4MB)、64bitのWindows 10 / 11向け</span>
 
 <div class="screen" role="img" aria-label="デスクトップで夜空の壁紙が動くイメージ">
 <canvas id="c" width="960" height="540"></canvas>
@@ -62,7 +62,7 @@ footer{color:var(--sub);font-size:13px;padding:40px 0}
 
 <h2 id="features">できること</h2>
 <dl class="features">
-<div><dt>GIFと動画を再生</dt><dd>GIF、MP4、MOV、WMVなどに対応。動画はPC内のコーデックで読み込むため、形式によっては再生できないことがあります。音は出ません。</dd></div>
+<div><dt>動画を再生</dt><dd>MP4、MOV、WMVなどに対応。動画はPC内のコーデックで読み込むため、形式によっては再生できないことがあります。音は出ません。</dd></div>
 <div><dt>ライブラリ</dt><dd>追加した映像をサムネイルで一覧。クリックするだけで壁紙が切り替わります。</dd></div>
 <div><dt>再生の調整</dt><dd>速度は0.25〜2.5倍。fpsの上限、拡大の画質(Lanczos 3など)、反転、回転も選べます。</dd></div>
 <div><dt>画面に合わせる</dt><dd>画面いっぱい、全体表示、引き伸ばし、原寸の4通り。表示するモニターも指定できます。</dd></div>
@@ -71,22 +71,22 @@ footer{color:var(--sub);font-size:13px;padding:40px 0}
 
 <h2 id="install">使い方</h2>
 <ol>
-<li>GifWallpaper.exeをダウンロードします。</li>
-<li><strong>GifWallpaper.exe</strong>を起動し、インストールの確認で「はい」を選びます。管理者権限は不要です。</li>
-<li>「ライブラリ」の「ファイル追加」で、GIFか動画を選びます。</li>
+<li>VideoWallpaper.exeをダウンロードします。</li>
+<li><strong>VideoWallpaper.exe</strong>を起動し、インストールの確認で「はい」を選びます。管理者権限は不要です。</li>
+<li>「ライブラリ」の「ファイル追加」で、動画を選びます。</li>
 </ol>
 <p class="lead">このアプリにはコード署名がないため、「WindowsによってPCが保護されました」と表示されることがあります。このサイトから入手したファイルであることを確認し、「詳細情報」→「実行」を選んでください。</p>
-<p>GifWallpaper.exeのSHA-256<br><code>e99c0a20dd01c16aeeaf713479c821b69dc224edbcb5777daad843558314029d</code></p>
+<p>VideoWallpaper.exeのSHA-256<br><code>cbdd423c75ba465e3b07740d38965364b2f9aba5735467df3fe9c79ad5ef53f7</code></p>
 
 <h2 id="faq">よくある質問</h2>
 <details><summary>PCが重くなりませんか?</summary><p>映像はCPUで描画するため、解像度やfpsが高いほど負荷が増えます。重いときは、fpsを30にするか、拡大の画質を「標準」にしてください。</p></details>
 <details><summary>ロック画面でも動きますか?</summary><p>動きません。デスクトップの壁紙だけが対象です。</p></details>
 <details><summary>起動してすぐ再生されますか?</summary><p>サインイン直後は映像の1コマ目が静止画で表示され、アプリが起動すると動き始めます。</p></details>
-<details><summary>アンインストールするには?</summary><p>Windowsの「設定」→「アプリ」→「インストールされているアプリ」からGifWallpaperを削除してください。</p></details>
+<details><summary>アンインストールするには?</summary><p>Windowsの「設定」→「アプリ」→「インストールされているアプリ」からVideoWallpaperを削除してください。</p></details>
 
-<div class="end"><h2>デスクトップを動かしてみる</h2><a class="dl" href="download/GifWallpaper.exe" download>Windows版をダウンロード</a></div>
+<div class="end"><h2>デスクトップを動かしてみる</h2><a class="dl" href="VideoWallpaper.exe" download="VideoWallpaper.exe">Windows版をダウンロード</a></div>
 </main>
-<footer>GifWallpaper 公式サイト。映像は、利用する権利のあるものをお使いください。</footer>
+<footer>VideoWallpaper 公式サイト。映像は、利用する権利のあるものをお使いください。</footer>
 </div>
 <script>
 const c=document.getElementById('c'),x=c.getContext('2d');
