@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GifWallpaper 公式サイト|GIFや動画をデスクトップの壁紙に</title>
+<meta name="description" content="GIFやMP4をWindowsの壁紙にできるアプリ、GifWallpaperのダウンロードページ。">
+<link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14102e;--panel:#1f1a45;--line:#3b3377;--text:#f1eefc;--sub:#b4aedb;--violet:#8a52f5;--cyan:#6fe3ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.85 "M PLUS 2","Yu Gothic UI",sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:0 24px}
+a{color:var(--cyan)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+header{display:flex;align-items:center;gap:12px;padding:18px 0;font-weight:800}
+header img{width:36px;height:36px}header nav{margin-left:auto;display:flex;gap:20px;font-weight:500;font-size:14px}
+header nav a{color:var(--sub);text-decoration:none}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.25;margin:48px 0 16px;font-weight:800}
+h2{font-size:28px;margin:96px 0 24px}
+.lead{color:var(--sub);max-width:36em;margin:0 0 28px}
+.dl{display:inline-block;background:var(--violet);color:#fff;text-decoration:none;font-weight:800;padding:14px 30px;border-radius:12px}
+.dl:hover{background:#9d6cff}
+.meta{display:block;color:var(--sub);font-size:13px;margin-top:10px}
+.screen{margin-top:48px;border:10px solid #07050f;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:16/9;background:#1b1550}
+canvas{width:100%;height:100%;display:block}
+.icons{position:absolute;top:4%;left:2.5%;display:grid;gap:14px;font-size:11px;text-align:center}
+.icons i{display:block;width:34px;height:34px;margin:0 auto 2px;border-radius:7px;background:#ffffffd0}
+.bar{position:absolute;inset:auto 0 0;height:8%;background:#0b0820cc;display:flex;justify-content:center;align-items:center;gap:1.2%}
+.bar b{width:2.4%;aspect-ratio:1;border-radius:4px;background:#ffffff99}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center;font-size:14px;color:var(--sub)}
+button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--violet);border-color:var(--violet)}
+dl.features{margin:0;border-top:1px solid var(--line)}
+dl.features div{display:grid;grid-template-columns:240px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:800}dd{margin:0;color:var(--sub)}
+ol{padding-left:1.4em}li{margin-bottom:10px}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:500}
+details p{color:var(--sub);margin:10px 0 0}
+code{font-size:12px;word-break:break-all;color:var(--sub)}
+.end{margin-top:96px;background:var(--panel);border-radius:20px;padding:40px;text-align:center}
+.end h2{margin-top:0}
+footer{color:var(--sub);font-size:13px;padding:40px 0}
+@media(max-width:640px){header nav{display:none}dl.features div{grid-template-columns:1fr;gap:4px}.icons{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="icon.png" alt="">GifWallpaper<nav><a href="#features">できること</a><a href="#install">使い方</a><a href="#faq">よくある質問</a></nav></header>
+<main>
+<h1>好きな映像が、<br>そのまま壁紙になる。</h1>
+<p class="lead">GifWallpaperは、GIFや動画をWindowsのデスクトップで再生するアプリです。アイコンの後ろで静かに動き続けます。</p>
+<a class="dl" href="download/GifWallpaper.exe" download>Windows版をダウンロード</a>
+<span class="meta">バージョン3.0、exe形式(約1.4MB)、64bitのWindows 10 / 11向け</span>
+
+<div class="screen" role="img" aria-label="デスクトップで夜空の壁紙が動くイメージ">
+<canvas id="c" width="960" height="540"></canvas>
+<div class="icons"><span><i></i>ごみ箱</span><span><i></i>写真</span><span><i></i>メモ</span></div>
+<div class="bar"><b></b><b></b><b></b><b></b><b></b></div>
+</div>
+<div class="controls"><button id="pause" aria-pressed="false">一時停止</button><button id="flip" aria-pressed="false">左右反転</button><button id="fast" aria-pressed="false">2倍速</button><span>画面はイメージです。</span></div>
+
+<h2 id="features">できること</h2>
+<dl class="features">
+<div><dt>GIFと動画を再生</dt><dd>GIF、MP4、MOV、WMVなどに対応。動画はPC内のコーデックで読み込むため、形式によっては再生できないことがあります。音は出ません。</dd></div>
+<div><dt>ライブラリ</dt><dd>追加した映像をサムネイルで一覧。クリックするだけで壁紙が切り替わります。</dd></div>
+<div><dt>再生の調整</dt><dd>速度は0.25〜2.5倍。fpsの上限、拡大の画質(Lanczos 3など)、反転、回転も選べます。</dd></div>
+<div><dt>画面に合わせる</dt><dd>画面いっぱい、全体表示、引き伸ばし、原寸の4通り。表示するモニターも指定できます。</dd></div>
+<div><dt>常駐と自動起動</dt><dd>閉じてもトレイに常駐し、PCの起動後に自動で再生します。全画面のゲームや動画の間は描画を止めます。</dd></div>
+</dl>
+
+<h2 id="install">使い方</h2>
+<ol>
+<li>GifWallpaper.exeをダウンロードします。</li>
+<li><strong>GifWallpaper.exe</strong>を起動し、インストールの確認で「はい」を選びます。管理者権限は不要です。</li>
+<li>「ライブラリ」の「ファイル追加」で、GIFか動画を選びます。</li>
+</ol>
+<p class="lead">このアプリにはコード署名がないため、「WindowsによってPCが保護されました」と表示されることがあります。このサイトから入手したファイルであることを確認し、「詳細情報」→「実行」を選んでください。</p>
+<p>GifWallpaper.exeのSHA-256<br><code>e99c0a20dd01c16aeeaf713479c821b69dc224edbcb5777daad843558314029d</code></p>
+
+<h2 id="faq">よくある質問</h2>
+<details><summary>PCが重くなりませんか?</summary><p>映像はCPUで描画するため、解像度やfpsが高いほど負荷が増えます。重いときは、fpsを30にするか、拡大の画質を「標準」にしてください。</p></details>
+<details><summary>ロック画面でも動きますか?</summary><p>動きません。デスクトップの壁紙だけが対象です。</p></details>
+<details><summary>起動してすぐ再生されますか?</summary><p>サインイン直後は映像の1コマ目が静止画で表示され、アプリが起動すると動き始めます。</p></details>
+<details><summary>アンインストールするには?</summary><p>Windowsの「設定」→「アプリ」→「インストールされているアプリ」からGifWallpaperを削除してください。</p></details>
+
+<div class="end"><h2>デスクトップを動かしてみる</h2><a class="dl" href="download/GifWallpaper.exe" download>Windows版をダウンロード</a></div>
+</main>
+<footer>GifWallpaper 公式サイト。映像は、利用する権利のあるものをお使いください。</footer>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const stars=Array.from({length:130},()=>[Math.random()*960,Math.random()*400,Math.random()*1.8+.4,Math.random()*6]);
+const city=[];for(let i=0,p=0;p<960;i++){const w=30+(i*37)%50;city.push([p,w,60+(i*71)%130]);p+=w+3}
+let t=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,flip=false,speed=1;
+function draw(){
+ x.setTransform(flip?-1:1,0,0,1,flip?960:0,0);
+ const g=x.createLinearGradient(0,0,0,540);g.addColorStop(0,'#141050');g.addColorStop(.7,'#5b34a8');g.addColorStop(1,'#e58ac9');
+ x.fillStyle=g;x.fillRect(0,0,960,540);
+ for(const[a,b,r,o]of stars){x.globalAlpha=.55+.45*Math.sin(t/30+o);x.fillStyle='#fff';x.fillRect((a+t*.15)%960,b,r,r)}
+ x.globalAlpha=1;
+ const m=(t*7)%1400,l=x.createLinearGradient(900-m,40+m*.4,1010-m,0);l.addColorStop(0,'#fff');l.addColorStop(1,'#fff0');
+ x.strokeStyle=l;x.lineWidth=3;x.beginPath();x.moveTo(900-m,40+m*.4);x.lineTo(1010-m,m*.4-4);x.stroke();
+ x.fillStyle='#fdf3ff';x.beginPath();x.arc(740,130,42,0,7);x.fill();
+ for(const[p,w,h]of city){x.fillStyle='#120c33';x.fillRect(p,540-h,w,h);x.fillStyle='#ffd98a';
+  for(let yy=540-h+10;yy<500;yy+=18)for(let xx=p+6;xx<p+w-6;xx+=14)if((xx*7+yy*3)%11<3)x.fillRect(xx,yy,4,6)}
+}
+function loop(){if(!paused){t+=speed;draw()}requestAnimationFrame(loop)}
+function toggle(id,fn){const b=document.getElementById(id);b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);fn(on);draw()}}
+toggle('pause',v=>paused=v);toggle('flip',v=>flip=v);toggle('fast',v=>speed=v?2:1);
+if(paused)document.getElementById('pause').setAttribute('aria-pressed','true');
+draw();loop();
+</script>
+</body>
+</html>
